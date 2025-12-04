@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecteur Audio PWA Test</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header>
+<h2>Lecteur Audio PWA Test</h2>
+<div class="header-actions">
+<button id="themeToggle">🌙 / ☀️</button>
+<button id="loadTest">Charger la piste intégrée</button>
+</div>
+</header>
+
+<div id="dropzone">
+Déposez un fichier audio ou importez-en un
+<input type="file" id="fileInput" accept="audio/*">
+</div>
+
+<div id="waveform"></div>
+
+<div class="controls">
+<button id="playBtn">⏵ Lecture</button>
+<button id="pauseBtn">⏸ Pause</button>
+<button id="stopBtn">⏹ Stop</button>
+</div>
+
+<section class="sliders">
+
+<div class="slider-block">
+<label for="speedSlider">Vitesse (%)</label>
+<input type="range" id="speedSlider" min="25" max="400" step="1" value="100" list="speedTicks">
+<datalist id="speedTicks">
+<option value="25"><option value="50"><option value="75">
+<option value="100"><option value="150"><option value="200">
+<option value="300"><option value="400">
+</datalist>
+<span id="speedValue">100%</span>
+</div>
+
+<div class="slider-block">
+<label for="pitchSlider">Hauteur (demi-tons)</label>
+<input type="range" id="pitchSlider" min="-24" max="24" step="1" value="0" list="pitchTicks">
+<datalist id="pitchTicks">
+<option value='-24'><option value='-22'><option value='-20'><option value='-18'><option value='-16'><option value='-14'><option value='-12'><option value='-10'><option value='-8'><option value='-6'><option value='-4'><option value='-2'><option value='0'><option value='2'><option value='4'><option value='6'><option value='8'><option value='10'><option value='12'><option value='14'><option value='16'><option value='18'><option value='20'><option value='22'><option value='24'>
+</datalist>
+<span id="pitchValue">0 demi-tons</span>
+</div>
+
+</section>
+</div>
+
+<script src="https://unpkg.com/wavesurfer.js"></script>
+<script src="https://unpkg.com/soundtouchjs@0.2.1/dist/soundtouch.js"></script>
+<script src="script.js"></script>
+<script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("service-worker.js");}
+</script>
+</body>
+</html>

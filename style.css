@@ -1,0 +1,10 @@
+body{font-family:sans-serif;margin:0;background:#fff;color:#222;}
+#app{max-width:960px;margin:auto;padding:16px;}
+.header-actions{display:flex;gap:8px;}
+button{padding:8px 14px;border:none;border-radius:8px;background:#4b7bec;color:white;cursor:pointer;}
+#dropzone{border:2px dashed #4b7bec;padding:18px;margin-top:12px;text-align:center;border-radius:10px;}
+#waveform{margin-top:20px;height:150px;}
+.controls{margin-top:18px;display:flex;gap:10px;justify-content:center;}
+.sliders{margin-top:20px;padding:12px;background:#f0f0f0;border-radius:10px;}
+.slider-block{margin-bottom:20px;}
+input[type=range]{width:100%;}
